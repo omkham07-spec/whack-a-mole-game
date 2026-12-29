@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-a-Mole (C + HTML + CSS)</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🔨 Whack-a-Mole</h1>
+        <div class="scoreboard">
+            <div>Score: {{SCORE}}</div>
+            <div>Turns: {{TURNS}} / {{MAX_TURNS}}</div>
+            <div>Best: {{BEST}}</div>
+        </div>
+        <div class="status-msg {{MSG_CLASS}}">{{MESSAGE}}</div>
+        <div class="grid">{{GRID}}</div>
+        <a href="/?reset=1" class="btn">Restart Game</a>
+    </div>
+</body>
+</html>
