@@ -1,22 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whack-a-Mole (C + HTML + CSS)</title>
-    <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whack-a-Mole</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #dff7e7, #b7e4c7); color: #173b2a;
+    }
+    .game-container {
+      width: min(100%, 520px); padding: 26px; text-align: center;
+      background: #fff; border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.14);
+    }
+    h1 { margin: 0 0 8px; color: #176b3a; }
+    .subtitle { margin: 0 0 20px; color: #587364; }
+    .scoreboard {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin: 18px 0;
+    }
+    .score-box { background: #eef8f0; border-radius: 12px; padding: 12px 6px; }
+    .score-box strong { display: block; font-size: 24px; color: #176b3a; }
+    .score-box span { font-size: 12px; color: #587364; }
+    .status-msg { min-height: 24px; font-weight: bold; margin: 12px 0; }
+    .success { color: #16803c; }
+    .miss { color: #c0392b; }
+    .info { color: #425b4b; }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; max-width: 360px; margin: 20px auto;
+    }
+    .hole {
+      min-height: 88px; display: grid; place-items: center;
+      border: 0; border-radius: 16px; background: #b7d9b9;
+      box-shadow: inset 0 -7px 0 #7cab82; font-size: 38px;
+      cursor: pointer; text-decoration: none; color: inherit;
+      transition: transform .12s, background .12s;
+    }
+    .hole:hover { transform: translateY(-2px); background: #a6d1aa; }
+    .hole:active { transform: translateY(2px); }
+    .mole { background: #f7d58b; box-shadow: inset 0 -7px 0 #d6a84e; }
+    .btn {
+      display: inline-block; border: 0; border-radius: 10px;
+      padding: 12px 22px; background: #218c4b; color: white;
+      font-size: 15px; font-weight: bold; text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { background: #176b3a; }
+    .note { margin: 18px 0 0; font-size: 12px; color: #718477; }
+    @media (max-width: 420px) {
+      .game-container { padding: 18px; }
+      .hole { min-height: 72px; }
+    }
+  </style>
 </head>
 <body>
-    <div class="game-container">
-        <h1>🔨 Whack-a-Mole</h1>
-        <div class="scoreboard">
-            <div>Score: {{SCORE}}</div>
-            <div>Turns: {{TURNS}} / {{MAX_TURNS}}</div>
-            <div>Best: {{BEST}}</div>
-        </div>
-        <div class="status-msg {{MSG_CLASS}}">{{MESSAGE}}</div>
-        <div class="grid">{{GRID}}</div>
-        <a href="/?reset=1" class="btn">Restart Game</a>
-    </div>
+  <main class="game-container">
+    <h1>🐹 Whack-a-Mole</h1>
+    <p class="subtitle">Find the mole and click its hole!</p>
+
+    <section class="scoreboard">
+      <div class="score-box"><strong>{{SCORE}}</strong><span>SCORE</span></div>
+      <div class="score-box"><strong>{{TURNS}}/{{MAX_TURNS}}</strong><span>TURNS</span></div>
+      <div class="score-box"><strong>{{BEST}}</strong><span>BEST</span></div>
+    </section>
+
+    <p class="status-msg {{MSG_CLASS}}">{{MESSAGE}}</p>
+    <section class="grid">
+      {{GRID}}
+    </section>
+
+    <a class="btn" href="/?reset=1">↻ Restart Game</a>
+    <p class="note">15 turns per round · One point for each correct hit</p>
+  </main>
 </body>
 </html>
